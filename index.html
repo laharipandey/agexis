@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisX // Integrated Simulation Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="bootscreen">
+        <div class="matrix-logo">AEGIS<span>X</span></div>
+        <div class="glow-container"><div class="loader-line"></div></div>
+    </div>
+
+    <div id="home-page" class="active-view">
+        <h1 class="welcome-title">Welcome to AegisX</h1>
+        <h2 class="welcome-subtitle">AI Cyber-Security 3D Simulator</h2>
+        
+        <div class="cyber-bot-container">
+            <div class="hologram-ring outer"></div>
+            <div class="hologram-ring inner"></div>
+            <div class="bot-core">
+                <div class="bot-eye"></div>
+            </div>
+            <div class="bot-base-light"></div>
+        </div>
+
+        <div class="main-dashboards-grid">
+            <div class="dash-card" onclick="routeToView('learning-page')">
+                <div class="dash-icon">🧠</div>
+                <div class="dash-title">Learning Node</div>
+                <div class="dash-desc">Dive inside core theory structures guided dynamically by the unified Aegis AI engine core.</div>
+            </div>
+            <div class="dash-card" onclick="routeToView('quiz-page')">
+                <div class="dash-icon">⚔️</div>
+                <div class="dash-title">Evaluation Quiz</div>
+                <div class="dash-desc">Test real-time cognitive responses against automated network vulnerability matrix scripts.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="learning-page">
+        <div class="ai-tutor-panel">
+            <button class="back-action-universal" onclick="routeToView('home-page')">← BACK HOME</button>
+            <div class="avatar-container"><div class="avatar-core">🤖</div></div>
+            <div class="ai-speech-bubble" id="aiSpeechLog">
+                [SYSTEM HUB CONNECTED]<br><br>Awaiting sub-module stream selection.
+            </div>
+        </div>
+        <div class="sub-modules-panel">
+            <div class="module-strip-btn" onclick="launch3DModuleWorkspace()">
+                <div class="module-num">01</div>
+                <div class="module-meta">
+                    <h3>Deep Packet Inspection & 3D Firewall</h3>
+                    <p>Run full simulation engine to inspect payload structures.</p>
+                </div>
+            </div>
+             <div class="module-strip-btn" onclick="launchBotnetWorkspace()">
+                <div class="module-num">02</div>
+                <div class="module-meta">
+                    <h3>Botnet DDos Attack + AI Detection</h3>
+                    <p>Launch volumetric attack cinematic engine and defense matrices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz-page">
+        <button class="back-action-universal" style="position: absolute; top: 30px; left: 30px;" onclick="routeToView('home-page')">← BACK HOME</button>
+        <div class="quiz-container">
+            <div id="quiz-header">
+                <h2 id="quiz-title">Evaluation Matrix</h2>
+                <p id="quiz-progress">Question 1 / 5</p>
+            </div>
+            <div id="quiz-body">
+                <h3 id="question-text">Question will load here</h3>
+                <div id="options-container"></div>
+            </div>
+            <div id="quiz-footer">
+                <button id="next-btn" class="voice-btn" style="display:none; margin-top: 20px; width: 100%;" onclick="nextQuestion()">NEXT PHASE</button>
+            </div>
+            <div id="quiz-results" style="display:none; text-align: center;">
+                <h2 style="color: #0ea5e9; font-size: 28px; margin-bottom: 10px;">Simulation Complete</h2>
+                <div id="score-text" style="font-size: 22px; margin-bottom: 10px;"></div>
+                <div id="rating-text" style="font-size: 32px; letter-spacing: 5px; margin-bottom: 15px;"></div>
+                <div id="feedback-text"></div>
+                <button class="voice-btn" style="margin-top: 25px;" onclick="routeToView('home-page')">RETURN TO HUB</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="simulator-view-layer">
+        <div class="voice-gate" id="voiceGate">
+            <h2>AEGISX CYBER ENGINE TERMINAL</h2>
+            <button class="voice-btn" onclick="startSystemEngine()">EXECUTE PACKET MONITOR</button>
+        </div>
+        <header>
+            <button class="back-action-universal" onclick="close3DWorkspaceReturnHome()">← EXIT SIMULATOR</button>
+            <div class="logo">AEGISX // RECON HUB</div>
+        </header>
+        <div class="workspace">
+            <div class="canvas-container" id="canvasContainer">
+                <canvas id="three-canvas"></canvas>
+                <div class="hud">
+                    <div class="hud-stage" id="hudStage">DPI METRIC CONFIGURATION</div>
+                    <div class="hud-title" id="hudTitle">Understanding Firewalls</div>
+                    <div class="hud-desc" id="hudDesc">Launch simulation to monitor interactive stream routing.</div>
+                    <div class="replay-container" id="replayContainer">
+                        <button class="replay-btn" onclick="replayPipelineSimulation()">REPLAY SIMULATION</button>
+                    </div>
+                </div>
+                <div class="packet-tag" id="packetTag">Packet</div>
+                <div class="scene-label" id="tunnelLabel">INTERNET TUNNEL</div>
+                <div class="scene-label" id="firewallLabel">DPI FIREWALL</div>
+            </div>
+            <div class="right-panel">
+                <div class="terminal" id="terminal">[AWAITING TRIGGER]</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="botnet-view-layer">
+        <div class="voice-gate" id="botnetVoiceGate">
+            <h2>NEXUS ENGINE INTERFACE</h2>
+            <p style="color: #ef4444; margin-bottom: 20px; font-size: 13px; letter-spacing: 2px;">Operator interaction required to unlock voice synthesizer matrices.</p>
+            <button class="voice-btn" style="background: #ef4444;" onclick="startBotnetSimulation()">INITIALIZE CORE STACK</button>
+        </div>
+        <header>
+            <button class="back-action-universal" onclick="closeBotnetWorkspaceReturnHome()">← EXIT BOTNET SIM</button>
+            <div class="logo" style="color: #ef4444; border-color: #ef4444;">AEGISX // BOTNET NEXUS</div>
+        </header>
+        <div class="botnet-workspace" id="botnetCanvasContainer">
+            <canvas id="botnet-canvas"></canvas>
+
+            <div id="phase-panel" style="display:none;">
+                <div class="phase-meta">LIVE VIRTUALIZATION ENGINE</div>
+                <div id="phase-title">SYSTEM BOOT</div>
+                <div id="phase-desc">Initializing visual graphic buffers... Ready.</div>
+            </div>
+
+            <div id="pipeline-panel" style="display:none;">
+                <div class="panel-header">// VOLUMETRIC ATTACK ENGINE</div>
+                <div id="infectionPercentage">0% COMPROMISED</div>
+                <div id="termFeed"></div>
+                <div id="targetStatus" class="cyber-green">GRID ENGINE // NETWORK STANDBY</div>
+            </div>
+        </div>
+    </div>
+   
+    <div id="ai-companion-btn" onclick="toggleChat()">🤖</div>
+    <div id="ai-chat-window">
+        <div class="chat-header">
+            <span>AEGISX Assistant</span>
+            <button onclick="toggleChat()" style="background:none; border:none; color:white; font-size:20px; cursor:pointer;">×</button>
+        </div>
+        <div id="chat-box"></div>
+        <input type="text" id="chat-input" placeholder="Ask about app usage...">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
